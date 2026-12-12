@@ -16,6 +16,7 @@
 # Regras gerais do dono (valem para TODOS os programas do Rodrigo)
 
 > Bloco igual em todos os repositórios. Fonte: skill `regras-gerais-do-dono`.
+> Versão do bloco: 12/12/2026.
 
 ## 1. Como falar com o dono
 
@@ -179,6 +180,8 @@ FORA do provedor do banco, sem custo e cifrada, conferida a cada execução
 
 Conferir se o projeto segue este bloco (backup, PWA, IA, design, base própria
 e, se for vendido, o item 13).
+Se a "Versão do bloco" deste arquivo for mais antiga que a da skill
+`regras-gerais-do-dono`, avisar o dono e oferecer trocar pelo bloco novo.
 O que faltar: avisar o dono e propor como resolver, sem sair fazendo.
 
 ## 11. Regra nova que vale para todos
@@ -220,10 +223,14 @@ da skill `regras-gerais-do-dono`.
   cobrança testadas. Preço com cupom aparece antes de pagar (mesma conta na
   tela e no servidor). Pix gerado fica guardado e se confirma sozinho. Troca de
   plano aproveita o que já foi pago, nunca cobra em dobro. Atraso tem
-  tolerância antes de rebaixar.
+  tolerância antes de rebaixar. Cartão recorrente só com aceite registrado e
+  comprovante enviado; os avisos da mensalidade são do próprio app.
 - **Sair é fácil e justo:** cancelar pelo app mantém o plano até o fim do
   período pago; devolução em até 7 dias depois do primeiro pagamento; excluir a
   conta e os dados pelo app; rebaixar nunca apaga dados; botão de suporte.
+  O cancelamento pede o motivo e diz exatamente o que acontece.
+- **Teste grátis uma vez por pessoa** (quem apaga a conta e volta não ganha
+  outro).
 - **Cupons** (teste, desconto em % ou R$, meses grátis) no painel do dono, com
   link de cadastro e "Tenho um cupom".
 - **Indicações:** termos travados no dia da indicação e comissão só de dinheiro
