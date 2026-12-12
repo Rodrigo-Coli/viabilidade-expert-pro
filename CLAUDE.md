@@ -84,6 +84,9 @@ FORA do provedor do banco, sem custo e cifrada, conferida a cada execução
   menu, e o app mostra um aviso com o caminho quando a notificação está
   bloqueada. Tem botão "Enviar notificação de teste".
 - Detalhes de implementação: skill `app-instalavel-pwa`.
+- **Abre na hora e nunca fica preso no "carregando":** mostra primeiro o que
+  já está guardado no aparelho e atualiza em seguida. Toda chamada de rede tem
+  prazo; quando demora, a tela diz em que passo está e oferece tentar de novo.
 
 ## 6. Novidades: o usuário aprende o que pode fazer
 
@@ -98,6 +101,10 @@ FORA do provedor do banco, sem custo e cifrada, conferida a cada execução
   novidade.
 - A novidade entra no mesmo PR da mudança, nunca "depois". Se o PR ganhar mais
   commits antes do merge, ajustar a novidade para cobrir o PR inteiro.
+- **Notas da versão com trava automática:** cada publicação que muda o app
+  traz versão nova e notas do que mudou. Um teste no build e uma checagem no PR
+  barram a publicação se o código mudou e as notas não. Se as notas não forem
+  da versão nova, o aviso mostra um texto genérico, nunca as novidades antigas.
 
 ## 7. IA: gratuita primeiro, todos os modelos em rodízio, paga só no fim
 
@@ -155,10 +162,23 @@ FORA do provedor do banco, sem custo e cifrada, conferida a cada execução
 - Checagem de tipos, build e testes do projeto limpos. Se algum teste falhar,
   dizer qual e por quê.
 - Nenhuma senha, chave ou segredo no código ou em arquivo versionado.
+- **Teste nunca grava no banco de produção.** A configuração dos testes apaga
+  as chaves do banco e recusa chamada ao banco de verdade; teste que precisa de
+  banco usa um banco falso. Teste feito à mão em produção usa nome começando
+  com "TESTE", de preferência numa conta de demonstração, e é apagado na mesma
+  sessão.
+- **Jeito brasileiro:** datas e "hoje" sempre no horário de Brasília
+  (America/Sao_Paulo), dinheiro no formato R$ 1.240,00, números com vírgula
+  decimal.
+- **Rotinas automáticas à prova de falha:** um erro numa tarefa não derruba as
+  outras; nada que precise durar fica só na memória do servidor (cada pedido
+  pode cair numa máquina diferente: guardar no banco); aviso que atrasou é
+  pulado, nunca enviado tudo de uma vez.
 
 ## 10. Na primeira tarefa em qualquer projeto
 
-Conferir se o projeto segue este bloco (backup, PWA, IA, design, base própria).
+Conferir se o projeto segue este bloco (backup, PWA, IA, design, base própria
+e, se for vendido, o item 13).
 O que faltar: avisar o dono e propor como resolver, sem sair fazendo.
 
 ## 11. Regra nova que vale para todos
@@ -180,4 +200,39 @@ Sempre que criar ou atualizar uma skill, entregar ao dono:
    e o caminho: Plugins > Seus plugins > ⋯ ao lado dela > Remover. Se nenhuma
    precisar sair, dizer isso.
 3. Conferir que não ficam duas skills com o mesmo assunto ativas ao mesmo tempo.
-<!-- BLOCO FIM -->
+
+## 13. App comercializável: venda, assinatura e engajamento
+
+Vale para todo programa vendido para outras pessoas (assinatura, plano ou
+compra). Projeto novo nasce com isto; projeto existente confere e propõe o que
+falta (item 10). Detalhes e modelo de código: `references/app-comercializavel.md`
+da skill `regras-gerais-do-dono`.
+
+- **Planos em escada:** cada plano tem tudo do anterior e mais. A verdade fica
+  no banco; uma lista única no código diz o que cada plano libera, e a página
+  de preços lê do mesmo lugar. Tela bloqueada mostra o que a pessoa ganharia e
+  o plano mais barato que libera. Limite de uso é mensal e a trava só bloqueia
+  com certeza (erro na checagem libera).
+- **Teste grátis com primeiros passos:** plano e dias configurados no painel do
+  dono, missões curtas na tela inicial e mensagens do teste só para quem
+  aceitou, com "SAIR". Demonstração com dados de exemplo que se apaga sozinha.
+- **Pagamento sem susto:** gateway atrás de uma camada única e regras de
+  cobrança testadas. Preço com cupom aparece antes de pagar (mesma conta na
+  tela e no servidor). Pix gerado fica guardado e se confirma sozinho. Troca de
+  plano aproveita o que já foi pago, nunca cobra em dobro. Atraso tem
+  tolerância antes de rebaixar.
+- **Sair é fácil e justo:** cancelar pelo app mantém o plano até o fim do
+  período pago; devolução em até 7 dias depois do primeiro pagamento; excluir a
+  conta e os dados pelo app; rebaixar nunca apaga dados; botão de suporte.
+- **Cupons** (teste, desconto em % ou R$, meses grátis) no painel do dono, com
+  link de cadastro e "Tenho um cupom".
+- **Indicações:** termos travados no dia da indicação e comissão só de dinheiro
+  que entrou de verdade (estorno cancela; gateway fora do ar = espera).
+- **Engajamento sem ser chato:** um aviso por vez, cada um com frequência
+  máxima e botão de fechar; quem fica no gratuito não é incomodado em todas as
+  telas; toda mensagem automática tem aceite, forma de sair e teto de envio.
+- **Painel do dono:** pagantes, testes, cancelamentos e receita mensal sem
+  cortesias; avisos de ocorrência (devolução, exclusão, saque) no WhatsApp do
+  dono, sem nunca travar o pedido do cliente.
+- **Nada inventado** no site de vendas: preço, oferta, vagas e depoimentos vêm
+  do banco ou de clientes reais.
