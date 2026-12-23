@@ -1,34 +1,28 @@
 {
-    "name": "viabilidade-expert",
-    "private": true,
-    "version": "0.0.0",
-    "type": "module",
-    "scripts": {
-          "dev": "vite",
-          "build": "tsc && vite build",
-          "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
-          "preview": "vite preview"
-    },
-    "dependencies": {
-          "framer-motion": "^12.38.0",
-          "jspdf": "^4.2.1",
-          "jspdf-autotable": "^5.0.7",
-          "lucide-react": "^1.14.0",
-          "react": "^18.2.0",
-          "react-dom": "^18.2.0",
-          "recharts": "^3.8.1",
-          "xlsx": "^0.18.5"
-    },
-    "devDependencies": {
-          "@types/react": "^18.2.37",
-          "@types/react-dom": "^18.2.15",
-          "@typescript-eslint/eslint-plugin": "^6.10.0",
-          "@typescript-eslint/parser": "^6.10.0",
-          "@vitejs/plugin-react": "^4.2.0",
-          "eslint": "^8.53.0",
-          "eslint-plugin-react-hooks": "^4.6.0",
-          "eslint-plugin-react-refresh": "^0.4.4",
-          "typescript": "^5.2.2",
-          "vite": "^5.0.0"
-    }
+  "name": "viabilidade-expert-pro",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "test": "vitest run",
+    "tipos": "tsc --noEmit",
+    "build": "tsc --noEmit && vitest run && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "fflate": "^0.8.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "vitest": "^5.1.2"
+  }
 }

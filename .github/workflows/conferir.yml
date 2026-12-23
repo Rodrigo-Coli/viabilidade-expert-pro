@@ -1,0 +1,30 @@
+name: Conferir
+on:
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: conferir-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Mudou o app, tem de mudar a versão e as notas
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if git diff --name-only "$BASE"...HEAD -- src public index.html | grep -vq '^src/versao.ts$'; then
+            antiga=$(git show "$BASE:package.json" | node -p 'JSON.parse(require("fs").readFileSync(0,"utf8")).version')
+            nova=$(node -p 'require("./package.json").version')
+            if [ "$antiga" = "$nova" ] || git diff --quiet "$BASE"...HEAD -- src/versao.ts; then
+              echo "::error::O app mudou. Suba a versão no package.json e escreva as novidades em src/versao.ts."; exit 1
+            fi
+          fi
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run build

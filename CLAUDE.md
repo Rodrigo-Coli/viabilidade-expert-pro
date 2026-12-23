@@ -2,16 +2,20 @@
 
 ## Situação atual
 
-- App React + Vite (TypeScript) de uma tela (`src/App.tsx`), sem banco e sem
-  servidor. Gera PDF (jspdf) e planilha (xlsx) no próprio navegador.
+- App React + Vite (TypeScript), sem banco, servidor ou IA. As contas ficam em
+  `src/motor` (ver `docs/METODOLOGIA.md`), as telas em `src/telas`. Lê e grava
+  planilha e gera PDF (impressão do navegador) no próprio aparelho.
 - **Repositório PÚBLICO.** Qualquer pessoa na internet lê o que estiver aqui:
   nunca colocar senha, chave, planilha real, dado de cliente ou número de
   empreendimento verdadeiro. Exemplo só com dado inventado.
-- Ainda não tem PWA, backup (não guarda dado de usuário), IA nem `DESIGN.md`.
-  Ao evoluir, seguir o bloco abaixo (regra 10: conferir e propor ao dono o que
-  faltar). Se passar a guardar dado de usuário, nasce com banco próprio e
-  backup, e vale pensar em deixar o repositório privado.
-- Verificação: `npm run build` (faz `tsc` e `vite build`).
+- Os estudos ficam só no navegador da pessoa (`localStorage`), com cópia manual
+  em arquivo na tela Ajuda. Se passar a guardar dado em servidor, nasce com
+  banco próprio e backup, e vale deixar o repositório privado.
+- É app instalável e funciona sem internet. Ainda não tem notificações, porque
+  elas pedem um servidor. Direção visual em `DESIGN.md`.
+- Mudou o app: subir a versão no `package.json` e as notas em `src/versao.ts`
+  (o PR é barrado sem isso).
+- Verificação: `npm run build` (tipos, testes e `vite build`).
 
 # Regras gerais do dono (valem para TODOS os programas do Rodrigo)
 
